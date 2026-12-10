@@ -37,9 +37,12 @@ export default function MovieModal({ film, chargement, onFermer }) {
                 <p><strong>Langue : </strong>{film.Language}</p>
               )}
 
-              {film.Awards !== "N/A" && (
+              {film.Awards !== "N/A" ? (
                 <p><strong>Récompenses : </strong>{film.Awards}</p>
+              ) : (
+                <p><strong>Récompenses : </strong>Aucune récompense connue</p>
               )}
+
             </div>
           </div>
         )}
