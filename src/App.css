@@ -100,3 +100,81 @@ header h1 {
   font-size: 1.05rem;
   margin-top: 0.4rem;
 }
+
+/* Curseur main sur les cartes de films */
+.movie-card {
+  cursor: pointer;
+}
+
+/* Fond sombre de la modale */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.8);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 1rem;
+  z-index: 1000;
+}
+
+/* Boîte centrale de la modale */
+.modal-content {
+  background: #1e293b;
+  color: #f8fafc;
+  max-width: 750px;
+  width: 100%;
+  border-radius: 12px;
+  padding: 1.5rem;
+  position: relative;
+  max-height: 90vh;
+  overflow-y: auto;
+  border: 1px solid #334155;
+}
+
+.modal-close {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  background: #e50914;
+  color: white;
+  border: none;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.modal-body {
+  display: flex;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.modal-body img {
+  width: 220px;
+  border-radius: 8px;
+  object-fit: cover;
+}
+
+.modal-details {
+  flex: 1;
+  min-width: 250px;
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+}
+
+.modal-meta {
+  color: #fbbf24;
+  font-size: 0.95rem;
+}
+
+.modal-plot {
+  line-height: 1.5;
+  color: #cbd5e1;
+}

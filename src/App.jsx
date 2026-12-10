@@ -1,16 +1,21 @@
 import { useState, useEffect } from 'react';
 import SearchBar from './components/SearchBar';
 import MovieCard from './components/MovieCard';
+import MovieModal from './components/MovieModal';
 import './App.css';
 
-// 👇 Mettez uniquement votre clé à 8 caractères entre les guillemets (ex: "78a9b2c1")
+// 👇 Remettez votre clé à 8 caractères ici
 const MA_CLE = "1bdbdb13";
 
 export default function App() {
-  const [recherche, setRecherche] = useState("Batman");
+  const [recherche, setRecherche] = useState("");
   const [films, setFilms] = useState([]);
   const [chargement, setChargement] = useState(false);
   const [erreur, setErreur] = useState("");
+
+  // Nouveaux états pour la fenêtre de détails
+  const [filmSelectionne, setFilmSelectionne] = useState(null);
+  const [chargementDetails, setChargementDetails] = useState(false);
 
   const chercherFilms = async (titre) => {
     if (!titre.trim()) return;
@@ -19,7 +24,6 @@ export default function App() {
     setErreur("");
 
     try {
-      // Construction propre de l'adresse de l'API avec votre clé et le titre
       const domaine = "https://omdbapi.com";
       const urlComplete = `${domaine}?apikey=${MA_CLE}&s=${encodeURIComponent(titre)}`;
 
@@ -36,6 +40,28 @@ export default function App() {
       setErreur("Erreur de connexion à l'API.");
     } finally {
       setChargement(false);
+    }
+  };
+
+  // Nouvelle fonction pour récupérer les détails complets d'un film via son ID (&i=...)
+  const chargerDetailsFilm = async (imdbID) => {
+    setChargementDetails(true);
+    setFilmSelectionne(null);
+
+    try {
+      const domaine = "https://omdbapi.com";
+      const urlDetails = `${domaine}?apikey=${MA_CLE}&i=${imdbID}&plot=full`;
+
+      const reponse = await fetch(urlDetails);
+      const data = await reponse.json();
+
+      if (data.Response === "True") {
+        setFilmSelectionne(data);
+      }
+    } catch (err) {
+      console.error("Erreur lors du chargement des détails", err);
+    } finally {
+      setChargementDetails(false);
     }
   };
 
@@ -61,11 +87,22 @@ export default function App() {
         {!chargement && !erreur && (
           <div className="movies-grid">
             {films.map((film) => (
-              <MovieCard key={film.imdbID} film={film} />
+              <MovieCard 
+                key={film.imdbID} 
+                film={film} 
+                onChoisirFilm={chargerDetailsFilm} 
+              />
             ))}
           </div>
         )}
       </main>
+
+      {/* Affichage de la fenêtre de détails si un film est cliqué */}
+      <MovieModal 
+        film={filmSelectionne} 
+        chargement={chargementDetails}
+        onFermer={() => setFilmSelectionne(null)} 
+      />
     </div>
   );
 }
